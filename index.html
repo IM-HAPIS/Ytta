@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>login bokep</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff3fa4;
+    --pink-light: #ff85c5;
+    --black: #08070b;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+/* VIDEO BACKGROUND */
+.video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 9, 0.75);
+    backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+/* DECORATION */
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: var(--pink);
+    filter: blur(150px);
+    opacity: .18;
+    animation: float 7s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    top: -120px;
+    left: -100px;
+}
+
+.glow.two {
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+/* LOGIN CARD */
+.login-card {
+    width: min(90%, 410px);
+    padding: 42px 35px;
+    border: 1px solid rgba(255, 63, 164, .65);
+    border-radius: 25px;
+
+    background: rgba(15, 12, 20, .55);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 0 25px rgba(255, 63, 164, .12),
+        0 0 65px rgba(255, 63, 164, .08),
+        inset 0 0 25px rgba(255,255,255,.025);
+
+    animation: appear .9s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ff85c5, transparent);
+    animation: shine 4s infinite;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border: 1px solid var(--pink);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--pink-light);
+    box-shadow: 0 0 25px rgba(255,63,164,.2);
+    transform: rotate(-5deg);
+}
+
+h1 {
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+h1 span {
+    color: var(--pink);
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa2b1;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+/* INPUT */
+.input-group {
+    margin-bottom: 21px;
+}
+
+.input-group label {
+    display: block;
+    color: #e6dce6;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 45px 15px 16px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.045);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.input-box input:focus {
+    border-color: var(--pink);
+    background: rgba(255,63,164,.055);
+    box-shadow: 0 0 15px rgba(255,63,164,.13);
+}
+
+.input-box input::placeholder {
+    color: #77717e;
+}
+
+.toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    font-size: 12px;
+    user-select: none;
+}
+
+/* BUTTON */
+.login-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    background: linear-gradient(110deg, #ff278e, #d92bba);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .35s ease;
+    box-shadow: 0 5px 25px rgba(255, 39, 142, .2);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,39,142,.4);
+    filter: brightness(1.12);
+}
+
+.login-btn:active {
+    transform: scale(.97);
+}
+
+.message {
+    min-height: 20px;
+    text-align: center;
+    margin-top: 17px;
+    font-size: 13px;
+    color: var(--pink-light);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #77717e;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(50px,40px); }
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    50%,100% { left: 100%; }
+}
+
+@media(max-width:480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GANTI LINK VIDEO DI SINI -->
+<video class="video-bg" autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-a-dark-purple-background-1579/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="login-card">
+
+    <div class="logo">✦</div>
+
+    <h1>halo mau <span>nonton bkp.</span></h1>
+    <p class="subtitle">Please login to access your bokep</p>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Username</label>
+            <div class="input-box">
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="input-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+                <span class="toggle" id="togglePass">SHOW</span>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn">
+            LOGIN NOW ↗
+        </button>
+
+        <div class="message" id="message"></div>
+
+    </form>
+
+    <div class="footer">
+        © 2026 • BOKEP READY
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePass");
+
+const USERNAME = "admin123";
+const PASSWORD = "admin123";
+
+toggle.addEventListener("click", () => {
+    const hidden = password.type === "password";
+    password.type = hidden ? "text" : "password";
+    toggle.textContent = hidden ? "HIDE" : "SHOW";
+});
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const pass = password.value;
+
+    if (username === USERNAME && pass === PASSWORD) {
+        message.style.color = "#75ffbd";
+        message.textContent = "✓ Login berhasil! Welcome Admin.";
+
+        setTimeout(() => {
+            // GANTI dashboard.html sesuai halaman tujuan
+            window.location.href = "https://im-hapis.github.io/Bkp/";
+        }, 1200);
+
+    } else {
+        message.style.color = "#ff548e";
+        message.textContent = "✕ Username atau password salah!";
+    }
+});
+</script>
+
+</body>
+</html>
